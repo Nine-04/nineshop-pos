@@ -1,0 +1,136 @@
+body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .pos-app.pos-app {
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+        .pos-header.pos-header {
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .pos-header-actions.pos-header-actions {
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .pos-main.pos-main {
+            flex: 1 0 auto;
+            min-height: 0;
+        }
+        .pos-catalog.pos-catalog {
+            min-width: 0;
+            flex: 0 0 clamp(24rem, 65vh, 48rem);
+            min-height: 0;
+            height: clamp(24rem, 65vh, 48rem);
+        }
+        .pos-cart.pos-cart {
+            min-width: 0;
+            min-height: 55vh;
+            height: auto;
+        }
+        #products-grid {
+            min-height: 12rem;
+        }
+        @media (min-width: 900px) and (min-height: 600px) and (min-aspect-ratio: 4/3) {
+            .pos-app.pos-app {
+                height: 100vh;
+                height: 100dvh;
+                overflow: hidden;
+            }
+            .pos-main.pos-main {
+                flex: 1 1 0%;
+                flex-direction: row;
+                overflow: hidden;
+            }
+            .pos-catalog.pos-catalog {
+                flex: 1 1 0%;
+                min-height: 0;
+                height: auto;
+                overflow: hidden;
+            }
+            .pos-cart.pos-cart {
+                flex: 0 0 clamp(320px, 30vw, 460px);
+                width: auto;
+                min-height: 0;
+                height: auto;
+            }
+            #products-grid {
+                min-height: 0;
+            }
+        }
+        .receipt-font {
+            font-family: 'Sarabun', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @keyframes highlightPulse {
+            0% { background-color: #fef08a; transform: scale(1.01); }
+            100% { background-color: #f8fafc; transform: scale(1); }
+        }
+        .item-highlight {
+            animation: highlightPulse 0.8s ease-out;
+        }
+
+        /* การตั้งค่าสำหรับการพิมพ์ใบเสร็จ (Print CSS) */
+        @media print {
+            @page {
+                margin: 0;
+                size: auto;
+            }
+            body * {
+                visibility: hidden;
+            }
+            #printable-receipt, #printable-receipt * {
+                visibility: visible;
+            }
+            body {
+                margin: 0 !important;
+                background: white !important;
+            }
+            #printable-receipt {
+                position: fixed;
+                left: 0;
+                top: 0;
+                box-sizing: border-box;
+                width: 72mm;
+                max-width: 72mm;
+                margin: 0 !important;
+                padding: 2mm;
+                background: white;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            #printable-receipt,
+            #printable-receipt * {
+                box-sizing: border-box;
+            }
+            #printable-receipt p,
+            #printable-receipt span,
+            #printable-receipt h2 {
+                max-width: 100%;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+            #printable-receipt .flex,
+            #printable-receipt .flex > * {
+                min-width: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
