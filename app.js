@@ -10,7 +10,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx9dbvv0ZmOga
         ];
 
         const defaultStoreSettings = {
-            name: 'ร้านสยามมาร์ท ของชำ & ของใช้ในบ้าน',
+            name: 'NineShop ของชำ & ของใช้ในบ้าน',
             address: '88/9 หมู่ 4 ต.ในเมือง อ.เมือง จ.กำแพงเพชร 62000',
             taxId: '0625560008899',
             tel: '089-123-4567'
@@ -1510,9 +1510,11 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx9dbvv0ZmOga
                 });
 
                 conn.on('close', () => {
-                    remoteHostConn = null;
-                    setRemoteStatusUI('waiting', 'มือถือหลุดการเชื่อมต่อ (สแกนใหม่ได้)');
-                    showToast('มือถือตัดการเชื่อมต่อแล้ว', 'error');
+                    if (remoteHostConn === conn) {
+                        remoteHostConn = null;
+                        setRemoteStatusUI('waiting', 'มือถือหลุดการเชื่อมต่อ (สแกนใหม่ได้)');
+                        showToast('มือถือตัดการเชื่อมต่อแล้ว', 'error');
+                    }
                 });
             });
 
